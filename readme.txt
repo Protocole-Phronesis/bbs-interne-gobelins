@@ -1,40 +1,62 @@
 ===============================================================================
-                        GOBELINS BBS v0.1 - README
+                        GOBELINS BBS v0.3 - README
 ===============================================================================
 
-PROJET PHRONESIS - GOBELINS 1987
-Date: 5 octobre 1987
+PROTOCOLE PHRONESIS - LES GOBELINS 1987
+Contact: p@hronesis.com
+Date: 18 octobre 1987
+
+NOUVEAUTES v0.0.2 - VERSION RESEAU:
+*** CONNEXION DISTANTE IMPLEMENTEE ***
+
+- Acces reseau TCP/IP sur port 1337
+- Serveur central pour toute l'ecole
+- Connexions multiples simultanees (max 3)
+- Logs de connexions pour surveillance
+- Securite renforcee avec validation des entrees
 
 DESCRIPTION:
-Premier prototype d'un systeme de BBS pour
-les etudiants des Gobelins.
+Systeme de BBS (Bulletin Board System) permettant l'acces
+depuis n'importe quel poste connecte au reseau. Le serveur central
+stocke tous les messages de facon persistante.
 
-UTILISATION:
-Lancez simplement: bbs.exe
+ARCHITECTURE:
+- Serveur: Tourne sur machine dediee (port 1337)
+- Client: Se connecte au serveur via TCP/IP
+- Protocol: Commandes texte (LIST, POST, COUNT, QUIT)
 
-FONCTIONNALITES:
-- Lire les messages postes
-- Ecrire de nouveaux messages
-- Interface simple en mode texte
-- Maximum 10 messages (pour l'instant)
+UTILISATION CLIENT:
+Windows: bbs_client.exe [adresse_serveur]
+Unix:    ./bbs_client [adresse_serveur]
 
-LIMITATIONS ACTUELLES:
-- Messages perdus quand on ferme le programme (pas encore de stockage de données sur un server)
-- Pas de systeme d'utilisateurs
-- Interface tres basique
-- Seulement 10 messages max
+COMMANDES RESEAU:
+LIST  - Afficher tous les messages du serveur
+POST  - Poster un nouveau message
+COUNT - Obtenir le nombre de messages stockes
+QUIT  - Fermer la connexion
 
-COMPILATION (si besoin):
-Turbo C 1.5: tcc bbs.c
-Ou utilisez le Makefile
+SECURITE:
+- Connexions limitees par IP
+- Validation stricte des entrees
+- Logs de toutes les activites
+- Timeout automatique des sessions
 
-NOTES:
-Version experimentale pour tester le concept. J'ai mis quelques messages
-d'exemple pour voir si ca marche. Si ca vous plait, je peux ajouter
-plus de fonctionnalites (sauvegarde, utilisateurs, etc).
+SERVEUR (USAGE INTERNE):
+Le serveur doit tourner en permanence sur une machine dedicacee.
+Stockage: bbs_server_data.txt
+Logs:     bbs_connections.log
 
-Faites-moi savoir ce que vous en pensez!
+NOTES IMPORTANTES:
+*** UTILISATION STRICTEMENT LIMITEE AUX ETUDIANTS AUTORISES ***
+*** TOUTE ACTIVITE EST ENREGISTREE ET SURVEILLEE ***
 
-Contact: salle 103
+La nature distribuee de cette version permet une communication
+plus efficace mais augmente aussi les risques de detection.
 
+Soyez extremement prudents dans vos communications.
+
+Contact d'urgence: Salle 107, toquez.
+
+===============================================================================
+PROTOCOLE PHRONESIS
 ===============================================================================
